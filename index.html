@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -11,6 +11,281 @@
       href="./style.css" />
   </head>
   <body class="body">
+    <main class="app">
+      <section class="panel" id="settings-screen">
+        <h1 class="panel__title">Игра "Память"</h1>
+
+        <div class="settings-grid">
+          <label class="setting-card">
+            <span class="setting-card__title">Режим игры</span>
+            <select class="setting-card__select" id="mode-select">
+              <option value="simple" selected>Простой</option>
+              <option value="attempts">На попытки</option>
+              <option value="time">На время</option>
+            </select>
+          </label>
+
+          <label class="setting-card">
+            <span class="setting-card__title">Уровень сложности</span>
+            <select class="setting-card__select" id="difficulty-select">
+              <option value="easy" selected>Лёгкий</option>
+              <option value="medium">Средний</option>
+              <option value="hard">Сложный</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button
+            class="button button--wide"
+            id="start-button"
+            type="button"
+            disabled>
+            Начать игру
+          </button>
+        </div>
+
+        <div class="best-results">
+          <h2 class="best-results__title">Лучшие результаты</h2>
+
+          <p
+            class="best-results__empty"
+            id="best-results-empty">
+            Пока нет результатов в других режимах
+          </p>
+
+          <div
+            class="best-results__content"
+            id="best-results-content">
+            <article class="record-card">
+              <h3
+                class="record-row record-card__title"
+                id="current-best-title">
+                Простой (Лёгкий)
+              </h3>
+              <p class="record-row">
+                Лучший результат:
+                <span
+                  class="record-row__value"
+                  id="current-best-value">
+                  -
+                </span>
+              </p>
+            </article>
+
+            <h3 class="best-results__subtitle">Все лучшие результаты</h3>
+            <ul class="record-list">
+              <li
+                class="record-row"
+                data-mode="simple"
+                data-difficulty="easy">
+                Простой (Лёгкий):
+                <span class="record-row__value">-</span>
+              </li>
+              <li
+                class="record-row"
+                data-mode="simple"
+                data-difficulty="medium">
+                Простой (Средний):
+                <span class="record-row__value">-</span>
+              </li>
+              <li
+                class="record-row"
+                data-mode="simple"
+                data-difficulty="hard">
+                Простой (Сложный):
+                <span class="record-row__value">-</span>
+              </li>
+              <li
+                class="record-row"
+                data-mode="attempts"
+                data-difficulty="easy">
+                На попытки (Лёгкий):
+                <span class="record-row__value">-</span>
+              </li>
+              <li
+                class="record-row"
+                data-mode="attempts"
+                data-difficulty="medium">
+                На попытки (Средний):
+                <span class="record-row__value">-</span>
+              </li>
+              <li
+                class="record-row"
+                data-mode="attempts"
+                data-difficulty="hard">
+                На попытки (Сложный):
+                <span class="record-row__value">-</span>
+              </li>
+              <li
+                class="record-row"
+                data-mode="time"
+                data-difficulty="easy">
+                На время (Лёгкий):
+                <span class="record-row__value">-</span>
+              </li>
+              <li
+                class="record-row"
+                data-mode="time"
+                data-difficulty="medium">
+                На время (Средний):
+                <span class="record-row__value">-</span>
+              </li>
+              <li
+                class="record-row"
+                data-mode="time"
+                data-difficulty="hard">
+                На время (Сложный):
+                <span class="record-row__value">-</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="game-screen">
+        <h1 class="panel__title">Игра "Память"</h1>
+
+        <div class="stats-bar">
+          <p class="stats-bar__meta">Найдено пар:</p>
+          <span id="pairs-found">0</span>
+          <p class="stats-bar__meta">
+            Время:
+            <span id="time-display">00:00</span>
+          </p>
+          <p class="stats-bar__meta">
+            Попытки:
+            <span id="attempts-display">24</span>
+          </p>
+        </div>
+
+        <div class="board" id="board">
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🐶</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🐱</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🐭</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🐹</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🐰</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🐶</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🦊</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🐱</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🐭</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🐹</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🐰</span>
+            </span>
+          </button>
+          <button class="card" type="button">
+            <span class="card__inner">
+              <span class="card__face card__face--back"></span>
+              <span class="card__face card__face--front">🦊</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="actions">
+          <button
+            class="button"
+            id="restart-button"
+            type="button">
+            Сначала
+          </button>
+          <button
+            class="button"
+            id="menu-button"
+            type="button">
+            Сменить режим
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" id="result-modal">
+      <div class="panel">
+        <p class="panel__title">Игра "Память"</p>
+        <h2
+          class="modal__result"
+          id="modal-result-title">
+          Поздравляем! Вы выиграли!
+        </h2>
+
+        <p class="modal__line">
+          Время:
+          <span id="modal-time">00:00</span>
+        </p>
+        <p class="modal__line">
+          Попытки:
+          <span id="modal-attempts">0</span>
+        </p>
+
+        <div class="actions actions--column">
+          <button
+            class="button button--wide"
+            id="play-again-button"
+            type="button">
+            Играть снова
+          </button>
+          <button
+            class="button"
+            id="modal-menu-button"
+            type="button">
+            Вернуться в меню
+          </button>
+        </div>
+      </div>
+    </div>
+
     <script
       type="text/javascript"
       src="./game.js"></script>
