@@ -39,8 +39,7 @@
           <button
             class="button button--wide"
             id="start-button"
-            type="button"
-            disabled>
+            type="button">
             Начать игру
           </button>
         </div>
@@ -143,130 +142,62 @@
         </div>
       </section>
 
-      <section class="panel" id="game-screen">
+      <section class="panel is-hidden" id="game-screen">
         <h1 class="panel__title">Игра "Память"</h1>
 
         <div class="stats-bar">
-          <p class="stats-bar__meta">Найдено пар:</p>
-          <span id="pairs-found">0</span>
-          <p class="stats-bar__meta">
-            Время:
-            <span id="time-display">00:00</span>
+          <p id="stats-bar-pairs-line">
+            Найдено пар: 
+            <span id="pairs-found"></span>
           </p>
-          <p class="stats-bar__meta">
-            Попытки:
-            <span id="attempts-display">24</span>
+          <p class="is-hidden" id="stats-bar-time-line">
+            Оставшееся время:
+            <span id="time-display"></span>
+          </p>
+          <p class="is-hidden" id="stats-bar-attempts-line">
+            Осталось попыток:
+            <span id="attempts-display"></span>
           </p>
         </div>
 
-        <div class="board" id="board">
+        <template id="card-template">
           <button class="card" type="button">
             <span class="card__inner">
               <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🐶</span>
+              <span class="card__face card__face--front"></span>
             </span>
           </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🐱</span>
-            </span>
-          </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🐭</span>
-            </span>
-          </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🐹</span>
-            </span>
-          </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🐰</span>
-            </span>
-          </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🐶</span>
-            </span>
-          </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🦊</span>
-            </span>
-          </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🐱</span>
-            </span>
-          </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🐭</span>
-            </span>
-          </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🐹</span>
-            </span>
-          </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🐰</span>
-            </span>
-          </button>
-          <button class="card" type="button">
-            <span class="card__inner">
-              <span class="card__face card__face--back"></span>
-              <span class="card__face card__face--front">🦊</span>
-            </span>
-          </button>
-        </div>
+        </template>
+
+        <div class="board" id="board"></div>
 
         <div class="actions">
-          <button
-            class="button"
-            id="restart-button"
-            type="button">
+          <button class="button" id="restart-button" type="button">
             Сначала
           </button>
-          <button
-            class="button"
-            id="menu-button"
-            type="button">
+          <button class="button" id="menu-button" type="button">
             Сменить режим
           </button>
         </div>
       </section>
     </main>
 
-    <div class="modal" id="result-modal">
-      <div class="panel">
+    <div class="modal is-hidden" id="result-modal">
+      <div class="panel panel--result">
         <p class="panel__title">Игра "Память"</p>
-        <h2
-          class="modal__result"
-          id="modal-result-title">
-          Поздравляем! Вы выиграли!
-        </h2>
+        <h2 class="modal__result" id="modal-result-title"></h2>
 
-        <p class="modal__line">
+        <p class="modal__line" id="modal-total-time-line">
           Время:
-          <span id="modal-time">00:00</span>
+          <span id="modal-total-time"></span>
         </p>
-        <p class="modal__line">
-          Попытки:
-          <span id="modal-attempts">0</span>
+        <p class="modal__line is-hidden" id="modal-time-line">
+          Оставшееся время:
+          <span id="modal-time"></span>
+        </p>
+        <p class="modal__line is-hidden" id="modal-attempts-line">
+          Осталось попыток:
+          <span id="modal-attempts"></span>
         </p>
 
         <div class="actions actions--column">
