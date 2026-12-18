@@ -54,21 +54,18 @@
           </p>
 
           <div
-            class="best-results__content"
+            class="best-results__content is-hidden"
             id="best-results-content">
             <article class="record-card">
               <h3
                 class="record-row record-card__title"
                 id="current-best-title">
-                Простой (Лёгкий)
               </h3>
               <p class="record-row">
                 Лучший результат:
                 <span
                   class="record-row__value"
-                  id="current-best-value">
-                  -
-                </span>
+                  id="current-best-value"></span>
               </p>
             </article>
 
@@ -79,63 +76,63 @@
                 data-mode="simple"
                 data-difficulty="easy">
                 Простой (Лёгкий):
-                <span class="record-row__value">-</span>
+                <span class="record-row__value"></span>
               </li>
               <li
                 class="record-row"
                 data-mode="simple"
                 data-difficulty="medium">
                 Простой (Средний):
-                <span class="record-row__value">-</span>
+                <span class="record-row__value"></span>
               </li>
               <li
                 class="record-row"
                 data-mode="simple"
                 data-difficulty="hard">
                 Простой (Сложный):
-                <span class="record-row__value">-</span>
+                <span class="record-row__value"></span>
               </li>
               <li
                 class="record-row"
                 data-mode="attempts"
                 data-difficulty="easy">
                 На попытки (Лёгкий):
-                <span class="record-row__value">-</span>
+                <span class="record-row__value"></span>
               </li>
               <li
                 class="record-row"
                 data-mode="attempts"
                 data-difficulty="medium">
                 На попытки (Средний):
-                <span class="record-row__value">-</span>
+                <span class="record-row__value"></span>
               </li>
               <li
                 class="record-row"
                 data-mode="attempts"
                 data-difficulty="hard">
                 На попытки (Сложный):
-                <span class="record-row__value">-</span>
+                <span class="record-row__value"></span>
               </li>
               <li
                 class="record-row"
                 data-mode="time"
                 data-difficulty="easy">
                 На время (Лёгкий):
-                <span class="record-row__value">-</span>
+                <span class="record-row__value"></span>
               </li>
               <li
                 class="record-row"
                 data-mode="time"
                 data-difficulty="medium">
                 На время (Средний):
-                <span class="record-row__value">-</span>
+                <span class="record-row__value"></span>
               </li>
               <li
                 class="record-row"
                 data-mode="time"
                 data-difficulty="hard">
                 На время (Сложный):
-                <span class="record-row__value">-</span>
+                <span class="record-row__value"></span>
               </li>
             </ul>
           </div>
@@ -188,7 +185,7 @@
         <h2 class="modal__result" id="modal-result-title"></h2>
 
         <p class="modal__line" id="modal-total-time-line">
-          Время:
+          Время прохождения:
           <span id="modal-total-time"></span>
         </p>
         <p class="modal__line is-hidden" id="modal-time-line">
@@ -198,6 +195,10 @@
         <p class="modal__line is-hidden" id="modal-attempts-line">
           Осталось попыток:
           <span id="modal-attempts"></span>
+        </p>
+        <p class="modal__line modal__line--best">
+          Лучший результат:
+          <span id="modal-best-value"></span>
         </p>
 
         <div class="actions actions--column">

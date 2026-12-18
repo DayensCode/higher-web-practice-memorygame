@@ -3,9 +3,20 @@ const DIFFICULTY_SETTINGS = {
   medium: { pairs: 8, attempts: 28, time: 180 },
   hard: { pairs: 12, attempts: 36, time: 180 },
 };
+const MODE_LABELS = {
+  simple: 'Простой',
+  attempts: 'На попытки',
+  time: 'На время',
+};
+const DIFFICULTY_LABELS = {
+  easy: 'Лёгкий',
+  medium: 'Средний',
+  hard: 'Сложный',
+};
 const MISMATCH_FLIP_DELAY = 900;
 const TIMER_DELAY = 1000;
 const SECONDS_IN_MINUTE = 60;
+const BEST_SCORES_STORAGE_KEY = 'bestScores';
 const ICONS_ARRAY = ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔'];
 
 // Экран настроек
@@ -13,6 +24,11 @@ const settingsScreen = document.getElementById('settings-screen');
 const modeSelect = document.getElementById('mode-select');
 const difficultySelect = document.getElementById('difficulty-select');
 const startButton = document.getElementById('start-button');
+const bestResultsEmpty = document.getElementById('best-results-empty');
+const bestResultsContent = document.getElementById('best-results-content');
+const currentBestTitle = document.getElementById('current-best-title');
+const currentBestValue = document.getElementById('current-best-value');
+const recordRows = document.querySelectorAll('.record-list .record-row');
 
 // Игровой экран
 const gameScreen = document.getElementById('game-screen');
@@ -38,6 +54,7 @@ const modalAttemptsLine = document.getElementById('modal-attempts-line');
 const modalTotalTimeElement = document.getElementById('modal-total-time');
 const modalTimeElement = document.getElementById('modal-time');
 const modalAttemptsElement = document.getElementById('modal-attempts');
+const modalBestValue = document.getElementById('modal-best-value');
 
 const openedCards = [];
 let gameMode = 'simple';
@@ -58,6 +75,9 @@ function game() {
   playAgainButton.addEventListener('click', startGame);
   modalMenuButton.addEventListener('click', showSettingsScreen);
   board.addEventListener('click', handleBoardClick);
+  modeSelect.addEventListener('change', loadBestScores);
+  difficultySelect.addEventListener('change', loadBestScores);
+  loadBestScores();
 }
 
 function showSettingsScreen() {
@@ -270,23 +290,109 @@ function updateModalResult() {
   modalTotalTimeElement.textContent = formatTime(elapsedTime);
   modalTimeElement.textContent = formatTime(remainingTime);
   modalAttemptsElement.textContent = String(remainingAttempts);
+  modalBestValue.textContent = formatBestScore(gameMode, getBestScore(gameMode, difficultySelect.value));
 }
 
-function endGame(isWin, attemptsUsed = 0, gameTime = 0) {
+function readBestScores() {
+  const storedScores = localStorage.getItem(BEST_SCORES_STORAGE_KEY);
+
+  if (!storedScores) return {};
+
+  try {
+    const parsedScores = JSON.parse(storedScores);
+
+    if (parsedScores && typeof parsedScores === 'object') return parsedScores;
+  } catch {
+    return {};
+  }
+
+  return {};
+}
+
+function getBestScore(mode, difficulty) {
+  const bestScores = readBestScores();
+
+  return bestScores[`${mode}-${difficulty}`];
+}
+
+function getCurrentScore() {
+  if (gameMode === 'simple') return { value: elapsedTime, valueType: 'elapsedTime' };
+  if (gameMode === 'time') return { value: remainingTime, valueType: 'remainingTime' };
+
+  const usedAttempts = DIFFICULTY_SETTINGS[difficultySelect.value].attempts - remainingAttempts;
+
+  return { value: usedAttempts, valueType: 'attempts' };
+}
+
+function isBetterScore(valueType, nextValue, previousValue) {
+  if (previousValue === undefined) return true;
+  if (valueType === 'remainingTime') return nextValue > previousValue;
+
+  return nextValue < previousValue;
+}
+
+function formatBestScore(mode, value) {
+  if (value === undefined) return '-';
+  if (mode === 'simple') return `время прохождения ${formatTime(value)}`;
+  if (mode === 'time') return `оставшееся время ${formatTime(value)}`;
+
+  return `использовано попыток ${value}`;
+}
+
+function endGame(isWin) {
   elapsedTimerId = clearTimer(elapsedTimerId, 'interval');
   countdownTimerId = clearTimer(countdownTimerId, 'interval');
   mismatchTimeoutId = clearTimer(mismatchTimeoutId, 'timeout');
   isBoardLocked = true;
+
+  if (isWin) {
+    const currentScore = getCurrentScore();
+
+    saveBestScore(gameMode, currentScore.value, currentScore.valueType);
+  }
+
   modalResultTitle.textContent = isWin ? 'Поздравляем! Вы выиграли!' : 'Вы проиграли!';
   updateModalResult();
+  loadBestScores();
   resultModal.classList.remove('is-hidden');
 }
 
-// Сохранение лучшего результата
-function saveBestScore(mode, value, valueType) {}
+function saveBestScore(mode, value, valueType) {
+  const bestScores = readBestScores();
+  const scoreKey = `${mode}-${difficultySelect.value}`;
+  const previousValue = bestScores[scoreKey];
 
-// Загрузка лучших результатов с использованием шаблонов
-function loadBestScores() {}
+  if (!isBetterScore(valueType, value, previousValue)) return;
+
+  bestScores[scoreKey] = value;
+  localStorage.setItem(BEST_SCORES_STORAGE_KEY, JSON.stringify(bestScores));
+}
+
+function loadBestScores() {
+  const selectedMode = modeSelect.value;
+  const selectedDifficulty = difficultySelect.value;
+  const bestScores = readBestScores();
+  const hasBestScores = Object.keys(bestScores).length > 0;
+
+  currentBestTitle.textContent = `${MODE_LABELS[selectedMode]} (${DIFFICULTY_LABELS[selectedDifficulty]})`;
+  currentBestValue.textContent = formatBestScore(
+    selectedMode,
+    bestScores[`${selectedMode}-${selectedDifficulty}`],
+  );
+
+  recordRows.forEach((recordRow) => {
+    const recordMode = recordRow.dataset.mode;
+    const recordDifficulty = recordRow.dataset.difficulty;
+    const recordValue = recordRow.querySelector('.record-row__value');
+    const bestValue = bestScores[`${recordMode}-${recordDifficulty}`];
+
+    recordValue.textContent = formatBestScore(recordMode, bestValue);
+    recordRow.classList.toggle('is-hidden', bestValue === undefined);
+  });
+
+  bestResultsEmpty.classList.toggle('is-hidden', hasBestScores);
+  bestResultsContent.classList.toggle('is-hidden', !hasBestScores);
+}
 
 function resetGame() {
   mismatchTimeoutId = clearTimer(mismatchTimeoutId, 'timeout');
